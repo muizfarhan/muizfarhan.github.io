@@ -37,6 +37,7 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
 body {
   margin: 0;
   border-top: 4px solid var(--gold);
@@ -56,7 +57,12 @@ h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 
 /* Header */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+/* The bar stays at the top while scrolling. Once the big name has scrolled under it, the script at the end of the page adds .past-name and the name appears in the bar. */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.top .id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.top .bar-name { font-family: var(--display); font-weight: 600; font-size: 1.15rem; line-height: 1.2; color: var(--fg); text-decoration: none; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s; }
+.top.past-name .bar-name { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .top .bar-name { transition: none; } }
 .top .brand { display: block; line-height: 0; }
 .top .brand img { display: block; height: 36px; width: auto; }
 .top nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
@@ -113,6 +119,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .areas { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
 @media (max-width: 520px) {
+  html { scroll-padding-top: 104px; }
+  .top .id { gap: 12px; }
+  .top .bar-name { font-size: 1.02rem; }
   .top nav { gap: 4px 18px; }
   .rows li { grid-template-columns: minmax(0, 1fr); }
 }
@@ -122,7 +131,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 <div class="page">
 
   <header class="top">
-    <a class="brand" href="https://www.gatech.edu/" target="_blank" rel="noopener"><img src="gt-logo.svg" width="58" height="36" alt="Georgia Tech"></a>
+    <div class="id">
+      <a class="brand" href="https://www.gatech.edu/" target="_blank" rel="noopener"><img src="gt-logo.svg" width="58" height="36" alt="Georgia Tech"></a>
+      <a class="bar-name" href="#top">Muhammad Muiz Farhan</a>
+    </div>
     <nav aria-label="Sections">
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
@@ -307,5 +319,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   </footer>
 
 </div>
+<script>
+// Show the name in the top bar once the big name has scrolled up under the bar.
+(function () {
+  var bar = document.querySelector('.top'), name = document.querySelector('h1');
+  if (!bar || !name || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    bar.classList.toggle('past-name', !e.isIntersecting && e.boundingClientRect.top < bar.offsetHeight);
+  }, { rootMargin: '-' + bar.offsetHeight + 'px 0px 0px 0px' }).observe(name);
+})();
+</script>
 </body>
 </html>
