@@ -1,5 +1,311 @@
-<!DOCTYPE html>
-<html>
-  <head><title>My Site</title></head>
-  <body><h1>Hello, world!</h1></body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammad Muiz Farhan · AI Security Research at Georgia Tech</title>
+<meta name="description" content="Muhammad Muiz Farhan is a PhD student in Computer Science at Georgia Tech researching AI security, large-scale measurement, and usable security for autonomous AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Layout: one wide column. Hero is text left, portrait right. Sections below share a heading-left, content-right grid. */
+:root {
+  /* Georgia Tech palette: Navy #003057, Tech Gold #B3A369, white. Secondary: Dark Gold #857437
+     (gold that is legible as small text on white), Gray Matter #54585A, Pi Mile #D6DBD4, Diploma #F9F6E5. */
+  --bg: #FFFFFF;
+  --surface: #F9F6E5;
+  --fg: #002540;
+  --muted: #54585A;
+  --line: #D6DBD4;
+  --accent: #003057;
+  --gold: #B3A369;
+  --on-gold: #003057;
+  --gold-text: #857437;
+  --display: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #00182C; --surface: #003057; --fg: #F4F1E6; --muted: #A7B2BC;
+    --line: #1B3E5C; --accent: #B3A369; --gold: #B3A369; --on-gold: #003057; --gold-text: #B3A369; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #00182C; --surface: #003057; --fg: #F4F1E6; --muted: #A7B2BC;
+  --line: #1B3E5C; --accent: #B3A369; --gold: #B3A369; --on-gold: #003057; --gold-text: #B3A369; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  border-top: 4px solid var(--gold);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; }
+a { color: var(--accent); text-decoration-color: var(--gold-text); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.top .brand { display: block; line-height: 0; }
+.top .brand img { display: block; height: 36px; width: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.top nav a { font-size: 0.95rem; color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-block: 52px 68px; }
+.hero-text { display: flex; flex-direction: column; gap: 22px; min-width: 0; container-type: inline-size; }
+/* The name stays on one line: it scales with the width of the hero text column. */
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 4.4vw, 3.6rem); font-size: clamp(1.4rem, 8.6cqi, 3.75rem); line-height: 1.08; letter-spacing: -0.015em; white-space: nowrap; }
+.role { display: flex; flex-direction: column; gap: 2px; font-size: 1.14rem; font-weight: 500; line-height: 1.5; color: var(--fg); }
+.role strong { color: var(--gold-text); font-weight: 600; }
+.bio { max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+.btn { display: inline-block; font-weight: 600; font-size: 0.95rem; padding: 12px 22px; border-radius: 999px; text-decoration: none; border: 1px solid var(--line); color: var(--fg); }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.btn:hover { border-color: var(--accent); }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.45); }
+
+/* Sections */
+.section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px 48px; padding-block: 52px; border-top: 1px solid var(--line); }
+.section h2 { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.01em; }
+.section .body { min-width: 0; }
+
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.areas li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.areas .tag { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+.areas h3 { font-family: var(--display); font-weight: 600; font-size: 1.22rem; line-height: 1.25; text-wrap: balance; }
+.areas p { font-size: 0.97rem; color: var(--muted); }
+
+.rows { display: flex; flex-direction: column; }
+.rows li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.rows li:first-child { padding-top: 0; }
+.rows li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rows .when { font-size: 0.92rem; color: var(--muted); padding-top: 1px; font-variant-numeric: tabular-nums; }
+.rows .what { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rows .title { font-weight: 600; }
+.rows .meta { font-size: 0.95rem; color: var(--muted); }
+.rows .meta a { color: inherit; text-decoration-thickness: 1px; }
+.rows .desc { font-size: 0.97rem; padding-top: 6px; max-width: 70ch; }
+
+/* Contact and footer */
+.contact { display: flex; flex-direction: column; gap: 14px; }
+.contact .addr { font-size: 1.05rem; overflow-wrap: anywhere; align-self: flex-start; }
+.contact address { font-style: normal; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.97rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 26px 40px; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 50px; }
+  .portrait { order: -1; width: min(100%, 340px); }
+  .section { grid-template-columns: minmax(0, 1fr); padding-block: 40px; }
+  .areas { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+@media (max-width: 520px) {
+  .top nav { gap: 4px 18px; }
+  .rows li { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <a class="brand" href="https://www.gatech.edu/" target="_blank" rel="noopener"><img src="gt-logo.svg" width="58" height="36" alt="Georgia Tech"></a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#awards">Awards</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Muhammad Muiz Farhan</h1>
+        <div class="role">
+          <p>PhD student in Computer Science</p>
+          <p><strong>Georgia Institute of Technology</strong></p>
+          <p><strong>School of Cybersecurity and Privacy</strong></p>
+        </div>
+        <p class="bio">I am a first-year PhD student advised by <a href="https://vrivera2017.github.io/" target="_blank" rel="noopener">Dr. Veronica A. Rivera</a>, and I actively collaborate with <a href="https://faculty.cc.gatech.edu/~frankli/" target="_blank" rel="noopener">Dr. Frank Li</a>. I work at the intersection of AI security, large-scale measurement, and usable security, with a specific focus on autonomous AI agents. I measure the permissions and risks of agentic systems in the wild, and study how developers and users perceive, oversee, and control the agents acting on their behalf.</p>
+        <p class="bio">Previously, I worked with <a href="https://web.lums.edu.pk/~zafar/" target="_blank" rel="noopener">Dr. Zafar Ayyub Qazi</a>, <a href="https://www.ihsanqazi.com/" target="_blank" rel="noopener">Dr. Ihsan Ayyub Qazi</a>, and <a href="https://aghaaliraza.com/" target="_blank" rel="noopener">Dr. Agha Ali Raza</a> at the Lahore University of Management Sciences (LUMS), where I completed my BS in Computer Science.</p>
+        <div class="actions">
+          <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
+          <a class="btn" href="mailto:muiz.farhan@gatech.edu">Email: muiz.farhan@gatech.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/muhammad-muiz-farhan/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <img class="portrait" src="portrait.jpg" width="1000" height="1000" alt="Muhammad Muiz Farhan standing with arms crossed on a deck, with autumn trees and a sunset sky behind him">
+    </section>
+
+    <section class="section" id="research">
+      <h2>What I work on</h2>
+      <div class="body">
+        <ul class="areas">
+          <li>
+            <span class="tag">AI Security</span>
+            <h3>What agents are allowed to do</h3>
+            <p>The permissions and risks of autonomous AI agents, starting with the policies developers configure for the coding agents they already use.</p>
+          </li>
+          <li>
+            <span class="tag">Large-Scale Measurement</span>
+            <h3>Agentic systems in the wild</h3>
+            <p>Measurement at scale of how AI systems are configured and encountered in practice, from agent configuration files in public repositories to over a million trending videos.</p>
+          </li>
+          <li>
+            <span class="tag">Usable Security</span>
+            <h3>How people oversee their agents</h3>
+            <p>Lab and user studies of how developers and users perceive, oversee, and control the agents acting on their behalf, and whether they notice when an agent oversteps.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Research projects</h2>
+      <div class="body">
+        <ul class="rows">
+          <li>
+            <span class="when">2026 – present</span>
+            <div class="what">
+              <span class="title">Permissions of AI Coding Agents in the Wild</span>
+              <span class="meta">School of Cybersecurity and Privacy, Georgia Tech · with <a href="https://vrivera2017.github.io/" target="_blank" rel="noopener">Dr. Veronica A. Rivera</a> and <a href="https://faculty.cc.gatech.edu/~frankli/" target="_blank" rel="noopener">Dr. Frank Li</a></span>
+              <p class="desc">AI coding agents can read files, run shell commands, and change code on a developer’s machine, and what they may do without asking is governed by permission settings that developers write themselves. This project measures how those permissions are configured in practice, using configuration files collected from public GitHub repositories, to understand how much authority developers hand to their agents and where that creates security risk.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2026 – present</span>
+            <div class="what">
+              <span class="title">Developer Detection of AI Agent Overreach Under Inherited Permissions</span>
+              <span class="meta">School of Cybersecurity and Privacy, Georgia Tech · with <a href="https://vrivera2017.github.io/" target="_blank" rel="noopener">Dr. Veronica A. Rivera</a></span>
+              <p class="desc">A controlled lab study of whether developers detect and understand benign agent overreach that a cloned repository’s inherited permission rules silently permit. I lead the study engineering: a sandboxed, self-hosted GitLab/CI environment where the real Claude Code client runs against a Wizard-of-Oz scripted-agent gateway, so every participant sees identical agent behavior.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2025 – 2026</span>
+            <div class="what">
+              <span class="title">A Large-Scale Measurement Study of AI-Generated Content on YouTube</span>
+              <span class="meta">Distributed and AI Systems Lab, LUMS · with <a href="https://web.lums.edu.pk/~zafar/" target="_blank" rel="noopener">Dr. Zafar Ayyub Qazi</a> and <a href="https://www.ihsanqazi.com/" target="_blank" rel="noopener">Dr. Ihsan Ayyub Qazi</a></span>
+              <p class="desc">A platform-grounded measurement of AI-generated content across 1.13M+ trending videos in 110 regions and 13 content categories, revealing 51% higher exposure to synthetic content via algorithmic amplification. A 60-participant user study stratified by digital literacy uncovered severe detection gaps (42% vs. 77%).</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2025 – 2026</span>
+            <div class="what">
+              <span class="title">Urdu Clinical Benchmarking for Multilingual Medical Translation</span>
+              <span class="meta">Senior Lab Lead · Center for Speech and Language Technologies (CSaLT), LUMS · with <a href="https://aghaaliraza.com/" target="_blank" rel="noopener">Dr. Agha Ali Raza</a> and <a href="https://www.ihsanqazi.com/" target="_blank" rel="noopener">Dr. Ihsan Ayyub Qazi</a></span>
+              <p class="desc">A 207-item Urdu clinical benchmark, adapted from ACI-Bench doctor–patient dialogues, for evaluating code-switched medical translation. A randomized, blinded physician evaluation with 240+ human-scored items and MQM-aligned rubrics compares Gemma-27B and MedGemma-27B.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="teaching">
+      <h2>Teaching</h2>
+      <div class="body">
+        <ul class="rows">
+          <li>
+            <span class="when">Fall 2025</span>
+            <div class="what">
+              <span class="title">Head TA, CS 331 Machine Learning</span>
+              <span class="meta">LUMS · <a href="https://aghaaliraza.com/" target="_blank" rel="noopener">Dr. Agha Ali Raza</a></span>
+            </div>
+          </li>
+          <li>
+            <span class="when">Spring 2025</span>
+            <div class="what">
+              <span class="title">TA, CS 382 Network-Centric Computing</span>
+              <span class="meta">LUMS · <a href="https://web.lums.edu.pk/~zafar/" target="_blank" rel="noopener">Dr. Zafar Ayyub Qazi</a></span>
+            </div>
+          </li>
+          <li>
+            <span class="when">Fall 2024</span>
+            <div class="what">
+              <span class="title">TA, CS 225 Fundamentals of Computer Systems</span>
+              <span class="meta">LUMS · <a href="https://lums.edu.pk/lums_employee/505" target="_blank" rel="noopener">Dr. Mohammad Jahangir Ikram</a></span>
+            </div>
+          </li>
+          <li>
+            <span class="when">From 2025</span>
+            <div class="what">
+              <span class="title">Course Designer, LUMSx</span>
+              <span class="meta">Machine Learning for Industry Professionals and Advanced Machine Learning · <a href="https://aghaaliraza.com/" target="_blank" rel="noopener">Dr. Agha Ali Raza</a></span>
+              <p class="desc">Designed programming assignments and auto-grading pipelines for three cohorts of 100+ industry learners.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="awards">
+      <h2>Awards and honours</h2>
+      <div class="body">
+        <ul class="rows">
+          <li>
+            <span class="when">2023 – 2026</span>
+            <div class="what">
+              <span class="title">Merit Scholarship Award, LUMS</span>
+              <span class="meta">Three consecutive years: 2023–24, 2024–25, and 2025–26</span>
+            </div>
+          </li>
+          <li>
+            <span class="when">2022 – 2026</span>
+            <div class="what">
+              <span class="title">Dean’s Honour List, LUMS</span>
+              <span class="meta">All four years: 2022–23, 2023–24, 2024–25, and 2025–26</span>
+            </div>
+          </li>
+          <li>
+            <span class="when">2022 – 2023</span>
+            <div class="what">
+              <span class="title">Joint 1st position, Syed Babar Ali School of Science and Engineering, LUMS</span>
+              <span class="meta">Ranked in the top 2% of the CS batch overall</span>
+            </div>
+          </li>
+          <li>
+            <span class="when"></span>
+            <div class="what">
+              <span class="title">Gold Medal, International Bebras Informatics Contest</span>
+              <span class="meta">1st position in Pakistan</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <div class="body contact">
+        <a class="addr" href="mailto:muiz.farhan@gatech.edu">muiz.farhan@gatech.edu</a>
+        <address>S1026 CODA<br>756 W Peachtree St NW, Atlanta, GA 30332</address>
+        <div class="links">
+          <a href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
+          <a href="https://www.linkedin.com/in/muhammad-muiz-farhan/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Muhammad Muiz Farhan</span>
+    <span>Last updated December 2026</span>
+  </footer>
+
+</div>
+</body>
 </html>
